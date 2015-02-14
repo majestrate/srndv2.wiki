@@ -50,7 +50,8 @@ Your frontend should keep two message queues open: one for listening to new post
 
 **create-newsgroup** _groupname_ _key_ - Like 8chan, users can make their own boards. They auth via http://anonet2.biz/Overchan.html#Signatures and get a login on the frontend. They can send **delete** requests afterwards. Their key should be respected across frontends as the owner of a newsgroup. This should cause nntpd to make a post into a special newsgroup called "overchan.newsgroup.keys" like:
 
-```Content-Type: message/rfc822; charset=UTF-8
+```
+Content-Type: message/rfc822; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 From: overchan.example <overchan@overchan.example>
 Date: Thu, 02 May 2013 12:16:44 +0000
