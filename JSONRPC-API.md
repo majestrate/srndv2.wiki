@@ -102,7 +102,7 @@ Your frontend should have one socket for listening for api calls from the nntpd 
 
 **Sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will send all as `new_post`. The frontend should delete all posts on a newsgroup first. 
 
-**Moderate** _secretkey_ - Command like `[{please-delete}, {please-sage}, {please-stick}...]` have the nntpd use `secretKey` to sign the post
+**Moderate** _modEvent_ - Send a moderator event.
 
 **Post** _article_ - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. Confirm by echoing the post back into the `new_post` queue.
 
