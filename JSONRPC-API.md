@@ -1,6 +1,6 @@
 # SRNdv2 JSONRPC API (Draft 3 not ready Yet)
 
-Objects are sent via socket files delimited by <LF>.<LF> aka '\n.\n'
+Objects are sent via socket files delimited by `<LF>.<LF>` aka `'\n.\n'`
 
 If `key` is set to null don't sign or verify
 `key` is a secret key if sent from the frontend to the nntpd. The nntpd will sign the final message.
