@@ -1,8 +1,11 @@
 The following items can be used in multiple requests:
 
-# SRNdv2 JSONRPC API (draft)
+# SRNdv2 JSONRPC API (Draft 2)
 
 ## Objects
+
+### Common Types
+
 article: This represents a post made to Overchan.
 ```json
 {
@@ -30,23 +33,66 @@ file: This represents a file. data is base64. Image saving is handled by the fro
 }
 ```
 
-please-delete: This represents a deletion. There are two types: file only and message. If you're deleting an OP, the entire thread should be deleted.
+### Moderation Types
+
+please-delete: This represents a deletion. There are two types: file only and message. If you're deleting an OP, the entire thread should be deleted along with all files regardless of the file only parameter.
 ```json
 {
+  "please": "delete",
   "id": "42e64d357a",
-  "fileonly": true
+  "reason": "shitposting"
+  "fileonly": true,
 }
 ```
 
-Your frontend should keep two message queues open: one for listening to new posts (`new_post`), and the other for sending commands.
+please-lock: This represents a thread lock/unlock request. Request other frontends lock/unlock the thread with OP given id. If locked is true, the thread is to be locked, if false the thread should be unlocked.
+```json
+{
+  "please": "lock",
+  "id": "42e64d357a",
+  "reason": "shitposting",
+  "locked": true
+}
+```
+
+please-sage: This represents a bump lock request. Request other frontends prevent this thread from being bumped again
+```json
+{
+  "please": "sage",
+  "id": "42e64d357a",
+  "reason": "shitposting"
+}
+```
+
+please-stick: This represents a stick thread request. Request other frontends sticky a thread given post id of OP
+
+```json
+{
+  "please": "stick",
+  "id": "42e64d357a",
+  "reason": "dank"
+}
+```
+
+Your frontend should have one socket for listening for api calls from the nntpd which used for (`incoming`)
+
 ## Command list
-**sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will send all as `new_post`. The frontend should delete all posts on a newsgroup first. 
 
-**delete** - Command like `[{please-delete}, {please-delete}, {please-delete}...]`
+### nntpd to frontend
 
-**post** - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. Confirm by echoing the post back into the `new_post` queue.
+**IncomingPost** _remote_ - The nntpd is informing the frontend that there is a new post. `remote` is set to true if the post was done as a result of another frontend and NOT `sync`
 
-**create-newsgroup** _groupname_ _key_ - Like 8chan, users can make their own boards. They auth via http://anonet2.biz/Overchan.html#Signatures and get a login on the frontend. They can send **delete** requests afterwards. Their key should be respected across frontends as the owner of a newsgroup. This should cause nntpd to make a post into a special newsgroup called "ctl" like:
+**IncomingModRequest** 
+
+### frontend to nntpd
+
+**Sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will send all as `new_post`. The frontend should delete all posts on a newsgroup first. 
+
+**Delete** - Command like `[{please-delete}, {please-delete}, {please-delete}...]`
+
+**Post** - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. Confirm by echoing the post back into the `new_post` queue.
+
+**CreateNewsgroup** _groupname_ _key_ - Like 8chan, users can make their own boards. They auth via http://anonet2.biz/Overchan.html#Signatures and get a login on the frontend. They can send **delete** requests afterwards. Their key should be respected across frontends as the owner of a newsgroup. This should cause nntpd to make a post into a special newsgroup called "ctl" like:
 
 ```
 Content-Type: message/rfc822; charset=UTF-8
