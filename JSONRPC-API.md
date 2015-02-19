@@ -40,7 +40,7 @@ please-delete: This represents a deletion. There are two types: file only and me
 {
   "please": "delete",
   "id": "42e64d357a",
-  "reason": "shitposting"
+  "reason": "shitposting",
   "fileonly": true,
 }
 ```
