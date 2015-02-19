@@ -18,6 +18,7 @@ socket: tell the nntpd to use the following socket file to send objects to, this
 }
 
 ```
+
 article: This represents a post made to Overchan.
 ```json
 {
@@ -43,6 +44,14 @@ file: This represents a file. data is base64. Image saving is handled by the fro
   "extension": ".png",
   "name": "dank meme.png",
   "data": "AAAA...."
+}
+```
+
+sync: request all posts for ever newsgroup in an array. these posts will be sent via the socketfile given in the socket message. if `newsgroups` is null, send for every newsgroup. This is sent from frontends only, the nntpd will NEVER send this.
+```json
+{
+  "please": "sync",
+  "newsgroups": ["overchan.random", "overchan.test"]
 }
 ```
 
