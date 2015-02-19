@@ -3,8 +3,10 @@
 Objects are sent via socket files delimited by `<LF>.<LF>` aka `'\n.\n'`
 
 If `key` is set to null don't sign or verify
+
 `key` is a secret key if sent from the frontend to the nntpd. The nntpd will sign the final message.
-`key` is a public key if sent from the nntpd to the frontend. The nntpd will verify the message and only call with messages with valid signatures.
+
+`key` is a public key if sent from the nntpd to the frontend. The nntpd will verify the message and only send messages with valid signatures.
 
 ## Objects
 
