@@ -98,6 +98,8 @@ Your frontend should have one socket for listening for api calls from the nntpd 
 
 ### frontend to nntpd
 
+**Hello** _socket_ - CALL THIS FIRST. `socket` is the socket file you are receiving events on.
+
 **Sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will call `IncomingPost` for each post. The frontend should delete all posts on a newsgroup first. 
 
 **ModRequest** _modEvent_ - Send a moderator event. Confirms by nntpd calling `IncomingModRequest`.
