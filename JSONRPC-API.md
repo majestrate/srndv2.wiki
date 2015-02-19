@@ -1,6 +1,6 @@
 The following items can be used in multiple requests:
 
-# SRNdv2 JSONRPC API (Draft 2)
+# SRNdv2 JSONRPC API (Draft 2.1)
 
 ## Objects
 
@@ -16,12 +16,17 @@ article: This represents a post made to Overchan.
   "frontend": "overchan.example",
   "name": null,
   "sage": true,
+  "key": "somehugeEd25519KeyAsHex",
   "subject": "This is an example post",
   "comment": "This is an example message.\nPlease no HTML, let the frontend mark it up.",
   "files": [{file}, {file}]
 }
 ```
 (If these is a thread, "op" will be `false` and "thread" will be the `id` of the thread.)
+(If `key` is set to null don't sign or verify)
+(If the article is sent from nntpd to frontend `key` is the public key when a valid signature is included otherwise null)
+(If the article is sent from frontend to nntpd `key` is the secret key used for signing or null if the post should not be signed)
+
 
 file: This represents a file. data is base64. Image saving is handled by the frontend.
 ```json
@@ -35,6 +40,9 @@ file: This represents a file. data is base64. Image saving is handled by the fro
 
 ### Moderation Types
 
+`key` is a secret key if sent from the frontend to the nntpd. The nntpd will sign the final message.
+`key` is a public key if sent from the nntpd to the frontend. The nntpd will verify the message and only call with messages with valid signatures.
+
 please-delete: This represents a deletion. There are two types: file only and message. If you're deleting an OP, the entire thread should be deleted along with all files regardless of the file only parameter.
 ```json
 {
@@ -42,6 +50,7 @@ please-delete: This represents a deletion. There are two types: file only and me
   "id": "42e64d357a",
   "reason": "shitposting",
   "fileonly": true,
+  "key": "somehugeEd25519KeyAsHex"
 }
 ```
 
@@ -51,7 +60,8 @@ please-lock: This represents a thread lock/unlock request. Request other fronten
   "please": "lock",
   "id": "42e64d357a",
   "reason": "shitposting",
-  "locked": true
+  "locked": true,
+  "key": "somehugeEd25519KeyAsHex"
 }
 ```
 
@@ -60,7 +70,8 @@ please-sage: This represents a bump lock request. Request other frontends preven
 {
   "please": "sage",
   "id": "42e64d357a",
-  "reason": "shitposting"
+  "reason": "shitposting",
+  "key": "somehugeEd25519KeyAsHex"
 }
 ```
 
@@ -70,7 +81,8 @@ please-stick: This represents a stick thread request. Request other frontends st
 {
   "please": "stick",
   "id": "42e64d357a",
-  "reason": "dank"
+  "reason": "dank",
+  "key": "somehugeEd25519KeyAsHex"
 }
 ```
 
@@ -80,30 +92,18 @@ Your frontend should have one socket for listening for api calls from the nntpd 
 
 ### nntpd to frontend
 
-**IncomingPost** _remote_ - The nntpd is informing the frontend that there is a new post. `remote` is set to true if the post was done as a result of another frontend and NOT `sync`
+**IncomingPost** _article_ - The nntpd is informing the frontend that there is a new post.
 
-**IncomingModRequest** 
+**IncomingModRequest** _modEvent_ - An Incoming moderation event has been received and the post's signature verified by the nntpd. The frontend decides on its own to act on this event based on the public key.
+
+**NewNewsGroup** _ownerPubkey_ _newsgroup_ - A new newsgroup was created by someone with a given public key
 
 ### frontend to nntpd
 
 **Sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will send all as `new_post`. The frontend should delete all posts on a newsgroup first. 
 
-**Delete** - Command like `[{please-delete}, {please-delete}, {please-delete}...]`
+**Moderate** _secretkey_ - Command like `[{please-delete}, {please-sage}, {please-stick}...]` have the nntpd use `secretKey` to sign the post
 
-**Post** - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. Confirm by echoing the post back into the `new_post` queue.
+**Post** _article_ - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. Confirm by echoing the post back into the `new_post` queue.
 
-**CreateNewsgroup** _groupname_ _key_ - Like 8chan, users can make their own boards. They auth via http://anonet2.biz/Overchan.html#Signatures and get a login on the frontend. They can send **delete** requests afterwards. Their key should be respected across frontends as the owner of a newsgroup. This should cause nntpd to make a post into a special newsgroup called "ctl" like:
-
-```
-Content-Type: message/rfc822; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-From: overchan.example <overchan@overchan.example>
-Date: Thu, 02 May 2013 12:16:44 +0000
-Message-ID: <h2cykk1lwlmuqao2qiy@foo.bar>
-Newsgroups: ctl
-Subject: none
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 02 May 2013 12:16:44 +0000
-X-Newsgroup-Name: overchan.mynewgroup
-X-Owner-Is: c2eec9144b676c9ac673da34a45df157ec0e47b5fa8f111dbc47a3dcedb0de6a 
-```
+**NewNewsGroup** _ownerSecretKey_ _newsgroup_ - Request a new newsgroup be created, use the secret key provided by the owner to sign the nntp article sent.
