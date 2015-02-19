@@ -100,10 +100,10 @@ Your frontend should have one socket for listening for api calls from the nntpd 
 
 ### frontend to nntpd
 
-**Sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will send all as `new_post`. The frontend should delete all posts on a newsgroup first. 
+**Sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will call `IncomingPost` for each post. The frontend should delete all posts on a newsgroup first. 
 
-**Moderate** _modEvent_ - Send a moderator event.
+**ModRequest** _modEvent_ - Send a moderator event. Confirms by nntpd calling `IncomingModRequest`.
 
-**Post** _article_ - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. Confirm by echoing the post back into the `new_post` queue.
+**Post** _article_ - Frontend received a post and verified it via CAPTCHA. Please write this to NNTPd and sync it across Overchan. Command like `[{article}]`. confirms by nntpd calling `IncomingPost` with the post.
 
-**NewNewsGroup** _ownerSecretKey_ _newsgroup_ - Request a new newsgroup be created, use the secret key provided by the owner to sign the nntp article sent.
+**NewNewsGroup** _ownerSecretKey_ _newsgroup_ - Request a new newsgroup be created, use the secret key provided by the owner to sign the nntp article sent. Confirms by nntpd calling `NewNewsGroup`.
