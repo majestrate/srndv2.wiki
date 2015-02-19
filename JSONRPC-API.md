@@ -7,6 +7,7 @@
 article: This represents a post made to Overchan.
 ```json
 {
+  "please": "post",
   "id": "42e64d357a",
   "newsgroup": "overchan.test",
   "op": true,
