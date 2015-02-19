@@ -55,13 +55,14 @@ sync: request all posts for ever newsgroup in an array. these posts will be sent
 }
 ```
 
-delete: This represents a deletion. There are two types: file only and message. If you're deleting an OP, the entire thread should be deleted along with all files regardless of the file only parameter.
+delete: This represents a deletion. There are two types: file only and message. If you're deleting an OP, the entire thread should be deleted along with all files regardless of the file only parameter. if `local` is true, do not propagate the delete request.
 ```json
 {
   "please": "delete",
   "id": "42e64d357a",
   "reason": "shitposting",
   "fileonly": true,
+  "local": true,
   "key": "somehugeEd25519KeyAsHex"
 }
 ```
