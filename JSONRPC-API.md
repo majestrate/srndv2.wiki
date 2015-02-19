@@ -40,9 +40,7 @@ please-delete: This represents a deletion. There are two types: file only and me
 
 Your frontend should keep two message queues open: one for listening to new posts (`new_post`), and the other for sending commands.
 ## Command list
-**sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup to be sent again as `new_post`. The frontend should delete all posts on a newsgroup first.
-
-**syncall** - Same as sync except for every single post nntpd knows about.
+**sync** _newsgroup_ - If the frontend went offline, this requests all posts that nntpd knows about on a certain newsgroup or an empty string for every newsgroup. The nntpd will send all as `new_post`. The frontend should delete all posts on a newsgroup first. 
 
 **delete** - Command like `[{please-delete}, {please-delete}, {please-delete}...]`
 
