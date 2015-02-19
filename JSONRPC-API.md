@@ -1,5 +1,3 @@
-The following items can be used in multiple requests:
-
 # SRNdv2 JSONRPC API (Draft 2.1)
 
 ## Objects
