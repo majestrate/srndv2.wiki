@@ -1,4 +1,4 @@
-# SRNdv2 JSONRPC API (Draft 3 not ready Yet)
+# SRNdv2 JSONRPC API (Draft 4 not ready Yet)
 
 Objects are sent via socket files delimited by `<LF>.<LF>` aka `'\n.\n'`
 
@@ -23,7 +23,7 @@ article: This represents a post made to Overchan.
 ```json
 {
   "please": "post",
-  "id": "42e64d357a",
+  "id": "<somearticle@srnd.tld>",
   "newsgroup": "overchan.test",
   "op": true,
   "thread": null,
@@ -59,7 +59,7 @@ delete: This represents a deletion. There are two types: file only and message. 
 ```json
 {
   "please": "delete",
-  "id": "42e64d357a",
+  "id": "<somearticle@srnd.tld>",
   "reason": "shitposting",
   "fileonly": true,
   "local": true,
@@ -71,7 +71,7 @@ lock: This represents a thread lock/unlock request. Request other frontends lock
 ```json
 {
   "please": "lock",
-  "id": "42e64d357a",
+  "id": "<somearticle@srnd.tld>",
   "reason": "shitposting",
   "locked": true,
   "key": "somehugeEd25519KeyAsHex"
@@ -82,7 +82,7 @@ sage: This represents a bump lock request. Request other frontends prevent this 
 ```json
 {
   "please": "sage",
-  "id": "42e64d357a",
+  "id": "<somearticle@srnd.tld>",
   "reason": "shitposting",
   "key": "somehugeEd25519KeyAsHex"
 }
@@ -92,7 +92,7 @@ stick: This represents a stick thread request. Request other frontends sticky a 
 ```json
 {
   "please": "stick",
-  "id": "42e64d357a",
+  "id": "<somearticle@srnd.tld>",
   "reason": "dank",
   "key": "somehugeEd25519KeyAsHex"
 }
