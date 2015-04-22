@@ -1,4 +1,4 @@
-# SRNdv2 JSONRPC API (Draft 5 not ready Yet)
+# SRNdv2 JSONRPC API v 1.0
 
 Objects are sent via socket files delimited by `<LF>.<LF>` aka `'\n.\n'`
 
