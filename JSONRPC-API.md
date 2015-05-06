@@ -48,6 +48,9 @@ file: This represents a file. data is base64. Image saving is handled by the fro
 ```
 
 sync: request all posts for ever newsgroup in an array. these posts will be sent via the socketfile given in the socket message. if `newsgroups` is null, send for every newsgroup. This is sent from frontends only, the nntpd will NEVER send this.
+
+aka: the behavior of sync is "give me new posts you didn't send me already and subscribe me to new ones in this newsgroup"
+
 ```json
 {
   "Please": "sync",
