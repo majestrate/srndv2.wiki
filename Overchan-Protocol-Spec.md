@@ -87,7 +87,7 @@ If ``X-Sage`` is given, the message shall not bump the corresponding thread.
 
 ## Transport Format 
 
-NNTP requires line endings with ``\r\n`` ``<CRLF>``
+NNTP requires line endings with ``\r\n``
 
 ### Sending
 
