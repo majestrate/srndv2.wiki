@@ -63,7 +63,7 @@ In 2013 we can send UTF-8 messages, although this is not part of the old testame
 
 ### Date 
 
-It is recommend to use UTC (+0000) as timezone for new messages. If a received message is not already in UTC, the date may be converted to UTC for display purposes.
+It is recommend to use ``UTC (+0000)`` as timezone for new messages. If a received message is not already in UTC, the date may be converted to UTC for display purposes.
 
 ### Message-ID: (see RFC 3977) 
 
@@ -75,7 +75,7 @@ It is recommend to use UTC (+0000) as timezone for new messages. If a received m
         ${timestamp} == the current unix_timestamp
         ${frontend} == web.hschan.ano
 
-Which would result in jbUdn73KxN1369733675@web.hschan.ano This format makes it easier to block massive spam/inapropiate content based on the frontend and a timespan.
+Which would result in ``jbUdn73KxN1369733675@web.hschan.ano`` This format makes it easier to block massive spam/inapropiate content based on the frontend and a timespan.
 
 ### References 
 
@@ -83,19 +83,24 @@ If reference is not given or empty, the message is considered an original (root)
 
 ### X-Sage 
 
-If X-Sage is given, the message shall not bump the corresponding thread.
+If ``X-Sage`` is given, the message shall not bump the corresponding thread.
 
 ## Transport Format 
 
-    NNTP requires line endings with \r\n (CRLF)
-    for sending: if a line in the message body starts with . in needs another . prepended.
-    the last line must be a single .\r\n
-    for receiving: if a line in the message body starts with . but is not .\r\n the . needs to be removed.
+NNTP requires line endings with ``\r\n`` ``<CRLF>``
+
+### Sending
+
+if a line in the message body starts with `.` in needs another `.` prepended. the last line must be a single `.\r\n`
+ 
+### Receiving: 
+
+If a line in the message body starts with `.` but is not `.\r\n` the `.` needs to be removed.
 
 
-## Frontend 
+# Frontend 
 
-### Postnumbers 
+## Postnumbers 
 
 The first ten characters of a sha1sum of field message-id. The probability for a unique post number (at time of generation) on a board with a maximum of 30k messages is:
 
@@ -107,14 +112,15 @@ In case of several message forgers exhaust obscure post numbers, it will become 
 
 Quotes reference postnumbers and work across all boards on overchan. The comment field may contain serveral lines such as:
 
-
 \>>postnumber
 
-
 to quote someone.
-Valid quotes match this regex: >+ ?[0-9a-f]{10}
 
-Optional: Resolve quotes to corresponding articles and append them to references - this will aid newsreaders. Optional: Parse message IDs as quotes
+Valid quotes match this regex: `>+ ?[0-9a-f]{10}`
+
+Optional: Resolve quotes to corresponding articles and append them to references - this will aid newsreaders. 
+
+Optional: Parse message IDs as quotes
 
 ## Implementations 
 
@@ -122,9 +128,9 @@ Because of the decentralized nature of Overchan, many different entry points to 
 
 ### negromancy.ano 
 
-negromancy.ano uses breaking-news, a web frontend compiler for imageboards, pastebins, etc.
+negromancy.ano uses `breaking-news`, a web frontend compiler for imageboards, pastebins, etc.
 
-breaking-news consists of an Happstack application and a daemon that will generate static html from NNTP files. It depends on InterNetNews (INN) and a load balancer that can distinguish between POST and GET, preferably nginx. Furthermore it relies on imagemagick (mogrify) for generation of thumbnails. Hchloride are bindings to libsodium in haskell that breaking-news uses for singing messages.
+`breaking-news` consists of an Happstack application and a daemon that will generate static html from NNTP files. It depends on InterNetNews (INN) and a load balancer that can distinguish between POST and GET, preferably nginx. Furthermore it relies on imagemagick (mogrify) for generation of thumbnails. Hchloride are bindings to libsodium in haskell that breaking-news uses for singing messages.
 
 It utilizes blaze-html for fast Html templating and happstack-lite for serving POST requests.
 
@@ -148,7 +154,7 @@ The daemon will poll for new articles in dir. If new files are found, it generat
 
 overchan.sfor.ano uses SRNd, a complete NNTP server implemented in Python.
 
-It provides a plugin interface (among other hook possibilities) which loads plug-in overchan and postman. Plug-in overchan is notified about new messages in overchan.* and creates static HTML files. Plug-in postman receives new messages via HTTP POST request and adds those messages to SRNd where they are send to configured outfeeds. It depends on a reverse proxy like nginx which delivers generated HTML files and proxies POST requests back to postman.
+It provides a plugin interface (among other hook possibilities) which loads plug-in overchan and postman. Plug-in overchan is notified about new messages in `overchan.*` and creates static HTML files. Plug-in postman receives new messages via HTTP POST request and adds those messages to SRNd where they are send to configured outfeeds. It depends on a reverse proxy like nginx which delivers generated HTML files and proxies POST requests back to postman.
 
 You can visit http://overchan.sfor.ano
 
@@ -164,28 +170,30 @@ nginx will proxy to postman which generates and delivers a NNTP message to SRNd 
 
 #### Generation of Html 
 
-Plugin overchan is notified by SRNd about new articles and (re)generates thread-$id.html and its parent board with up to 10 root posts for each site. For each new article without X-sage header the corresponding thread will be bumped to the first page. For new posts, corresponding pictures are created and thumbnailed.
+Plugin overchan is notified by SRNd about new articles and (re)generates `thread-$id.html` and its parent board with up to 10 root posts for each site. For each new article without `X-sage` header the corresponding thread will be bumped to the first page. For new posts, corresponding pictures are created and thumbnailed.
 
 ### NNTP News reader applications 
 
 Through the use of the standard MIME format, news reader applications like Mozilla Thunderbird can also read and post directly to the chan newsserver. Each chan will appear as a root post, while additional posts will appear as replies directly to the root post.
 
-News readers have some features the chan software may not have: multiple attachments, non-image attachments, subject, posts referencing non-root posts, HTML text. Open question: how should this be handled by the chan software for viewing?
+News readers have some features the chan software may not have: multiple attachments, non-image attachments, subject, posts referencing non-root posts, HTML text. 
 
-## Extensions
+Open question: how should this be handled by the chan software for viewing?
 
-### Control suggestion 
+# Extensions
+
+## Control suggestion 
 
 A control suggestion is a single message containing lines with commands, message-ID and extra information separated by spaces.
 
-#### Commands
+### Commands
 
     sticky: sticky this thread
     delete-x-all: delete all attachments from this article
     delete: delete the whole article
 
 
-#### Format 
+### Format 
 
     Content-Type: text/plain; charset=UTF-8
     Content-Transfer-Encoding: 8bit
@@ -205,15 +213,22 @@ A control suggestion is a single message containing lines with commands, message
 Messages to control are separated by at least one line break.
 
 
-#### Examples
+### Examples
 
-    delete-x-all <message-ID>: Delete all attachments from message with ID 'message-ID'
-    sticky <message-ID> unix_timestamp 1380000000: Please sticky thread with OP 'message-ID' till UNIX timestamp 1380000000
+Delete all attachments from message with ID ``message-ID``
+
+    delete-x-all <message-ID>
+
+Please sticky thread with OP ``message-ID`` till UNIX timestamp ``1380000000``
+
+    sticky <message-ID> unix_timestamp 1380000000
+
+
 
 
 ### Convention 
 
-We send control suggestions to newsgroup 'ctl'. Full deletion of a root post results in removal of corresponding thread.
+We send control suggestions to newsgroup ``ctl``. Full deletion of a root post results in removal of corresponding thread.
 
 ### Signatures 
 
@@ -221,7 +236,7 @@ As users give their secret key to the frontend they expect every form field to b
 
 We sign a SHA512 hash of the message body using primitive Ed25519 as defined by SUPERCOP and libsodium. Therefore this system does not inherit any collision resilience from Ed25519, a hash collision is a signature collision.
 
-Comparison: Signing M vs. Signing H(M) 
+Signing M vs. Signing H(M) 
 
     method	space	time
 
@@ -234,7 +249,7 @@ Comparison: Signing M vs. Signing H(M)
     M: Message
 
 
-Input for block based hashing algorithms like SHA-512 can be streamed, only keeping a fixed blocked size in memory instead of all blocks. In case of SHA-512 these message blocks are 1024 bit and the hash to sign 512 bit. Optimized S(H(M)) implementations require a constant amount memory as opposed to a linear requirement in S(M).
+Input for block based hashing algorithms like SHA-512 can be streamed, only keeping a fixed blocked size in memory instead of all blocks. In case of SHA-512 these message blocks are 1024 bit and the hash to sign 512 bit. Optimized ``S(H(M))`` implementations require a constant amount memory as opposed to a linear requirement in ``S(M)``.
 
 ### Format for signing messages (RFC 822) 
 
@@ -258,7 +273,7 @@ Please include a ``Content-Type`` header in the inner message as suggested by RF
     take32	function that takes any amount of binary data and returns the first 32 bytes
 
 
-In the following an example:
+#### Example
 
     Content-Type: message/rfc822; charset=UTF-8
     Content-Transfer-Encoding: 8bit
@@ -299,8 +314,19 @@ Above example in octets:
 
 # Glossary 
 
-    root post = original post
-    OP = original post
-    thread = a collection of messages starting with the original post followed by messages referencing it ordered by date
-    bump = newest post will be shown first with corresponding thread
-    sticky = thread is temporarily 'bumped' by the frontend and sticks there regardless of newer posts
+## chan specific
+
+### root post
+original post
+
+### OP
+original post
+
+### thread
+a collection of messages starting with the original post followed by messages referencing it ordered by date
+
+### bump
+newest post will be shown first with corresponding thread
+    
+### sticky
+thread is temporarily 'bumped' by the frontend and sticks there regardless of newer posts
