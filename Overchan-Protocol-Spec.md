@@ -118,9 +118,10 @@ to quote someone.
 
 Valid quotes match this regex: `>+ ?[0-9a-f]{10}`
 
-Optional: Resolve quotes to corresponding articles and append them to references - this will aid newsreaders. 
+#### Optional
 
-Optional: Parse message IDs as quotes
+* Resolve quotes to corresponding articles and append them to references - this will aid newsreaders. 
+* Parse message IDs as quotes
 
 ## Implementations 
 
