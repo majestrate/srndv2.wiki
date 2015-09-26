@@ -59,7 +59,7 @@ This is necessary for posting files.
 Where ``$identifier`` should be a rather long random string (at least 0-9, a-z, A-Z, - are allowed). The ``$identifier`` should not occur in the message text itself, so it usually begins with multiple - characters because these will never occur in base64. The content type ``multipart/mixed`` allows to have different parts inside a message body. The first part would be the actual message, the second part could be a Base64 encoded picture. See also: MIME
 
 
-In 2013 we can send UTF-8 messages, although this is not part of the old testament.
+In ~~2013~~ 2015 we can send UTF-8 messages, although this is not part of the old testament.
 
 ### Date 
 
