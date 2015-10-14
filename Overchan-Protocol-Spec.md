@@ -108,6 +108,8 @@ The first ten characters of a sha1sum of field message-id. The probability for a
 
 In case of several message forgers exhaust obscure post numbers, it will become much more likely for a quote to be 'shadowed'.
 
+There was a hash collision on October 13 2015, the post hash has been bumped from 10 to 18 bytes.
+
 ### Quotes 
 
 Quotes reference postnumbers and work across all boards on overchan. The comment field may contain serveral lines such as:
@@ -116,7 +118,7 @@ Quotes reference postnumbers and work across all boards on overchan. The comment
 
 to quote someone.
 
-Valid quotes match this regex: `>+ ?[0-9a-f]{10}`
+Valid quotes match this regex: `>+ ?[0-9a-f]+`
 
 #### Optional
 
